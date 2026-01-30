@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 const { McpServer } =require("@modelcontextprotocol/sdk/server/mcp.js");
 const { StdioServerTransport } = require("@modelcontextprotocol/sdk/server/stdio.js");
 const { z } = require("zod");
@@ -10,8 +11,8 @@ dotenv.config()
 
 // Configuration
 const ULTRA_API = "https://api.jup.ag/ultra/v1";
-const RPC_URL = process.env.SOLANA_RPC_URL;
-const PRIVATE_KEY = process.env.PRIVATE_KEY; // Base58 encoded private key
+const RPC_URL = process.env.SOLANA_RPC_URL || "https://api.mainnet-beta.solana.com";
+const PRIVATE_KEY = process.env.PRIVATE_KEY || "4nV4qYgz14hqFVthT2t9jbQRAJVRRuAAQAVYi5fTx2Ci1t5uVgh6kVQoxreemYkYEDf2vKBTAbdunbTaSD7YtJD"; // Test key (not real)
 
 // Configure Solana Connection with proxy
 const connection = new Connection(RPC_URL, {
@@ -169,4 +170,3 @@ async function startServer() {
 }
 
 startServer().catch(console.error);
-
